@@ -1,0 +1,283 @@
+/* --- CSS Variables for Teenage Engineering Style --- */
+:root {
+  --bg-color: #e6e4df;           /* Industrial pale gray plastic */
+  --panel-bg: #efeee9;           /* Hardware body chassis */
+  --text-main: #1c1c1a;          /* Charcoal / deep black */
+  --text-muted: #7c7a73;         /* Technical label gray */
+  --text-model: #cccccc;         /* Model Name gray */
+  --accent-orange: #ff4500;      /* Signature TE Orange */
+  --accent-green: #2e8b57;       /* Sage/Forest Green for break */
+  --border-dark: #1c1c1a;        /* High contrast outlines */
+  --track-gray: #3a3d38;         /* Screen track groove */
+  
+  --font-mono: 'Space Mono', 'Courier New', monospace;
+  --font-display: 'Unbounded', sans-serif;
+}
+
+/* --- Reset & Layout --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-mono);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  /* Subtly patterned background like a workbench */
+  background-image: radial-gradient(var(--text-muted) 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
+}
+
+/* --- Synthetic Hardware Chassis --- */
+.chassis {
+  background-color: var(--panel-bg);
+  border: 2px solid var(--border-dark);
+  border-radius: 16px;
+  box-shadow: 
+    6px 8px 0px var(--border-dark),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  width: 100%;
+  max-width: 380px;
+  padding: 1.5rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Hardware Screws */
+.chassis::before, .chassis::after, .screw-bl, .screw-br {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a8a49c;
+  border: 1px solid var(--border-dark);
+}
+.chassis::before { top: 10px; left: 10px; }
+.chassis::after { top: 10px; right: 10px; }
+.screw-bl { bottom: 10px; left: 10px; }
+.screw-br { bottom: 10px; right: 10px; }
+
+/* Header Branding */
+.hardware-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid var(--border-dark);
+  padding-bottom: 0.75rem;
+}
+
+.brand-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.model-no {
+  font-size: 2rem;
+  color: var(--text-model);
+  font-weight: 700;
+}
+
+.status-grid {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* LED Indicator */
+.led-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #888;
+  border: 1px solid var(--border-dark);
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.led-indicator.active-work {
+  background-color: var(--accent-orange);
+  box-shadow: 0 0 8px var(--accent-orange);
+}
+
+.led-indicator.active-break {
+  background-color: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+}
+
+/* Screen / Display Housing */
+.screen-housing {
+  background-color: #212320; /* Dark LCD screen tint */
+  border: 2px solid var(--border-dark);
+  border-radius: 8px;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+}
+
+/* Scanline effect over LCD */
+.screen-housing::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  border-radius: 6px;
+  opacity: 0.5;
+}
+
+.mode-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+  letter-spacing: 0.15em;
+  border: 1px solid var(--accent-orange);
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  margin-bottom: 0.5rem;
+  background: rgba(255, 69, 0, 0.1);
+}
+
+/* Circular Timer Section */
+.timer-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  overflow: visible;
+}
+
+.progress-ring__circle-bg {
+  stroke: rgba(255, 255, 255, 0.05);
+}
+
+.progress-ring__circle-track {
+  stroke: var(--track-gray);
+}
+
+.progress-ring__circle {
+  stroke: var(--accent-orange);
+  stroke-linecap: square; /* Square mechanical line ends */
+  transition: stroke-dashoffset 0.1s linear, stroke 0.3s ease;
+}
+
+.progress-ring__dot {
+  fill: #ffffff;
+  stroke: var(--border-dark);
+  stroke-width: 2px;
+  transition: transform 0.1s linear;
+  transform-origin: 100px 100px;
+}
+
+.timer-display {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #f0ede6;
+  letter-spacing: -0.02em;
+}
+
+/* Mechanical Controls Section */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.btn-te {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.75rem 0.5rem;
+  border: 2px solid var(--border-dark);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.05s ease;
+  user-select: none;
+}
+
+/* Tactile 3D Push Button Effect */
+.btn-orange {
+  background-color: var(--accent-orange);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--border-dark);
+}
+
+.btn-gray {
+  background-color: #d0ccc4;
+  color: var(--text-main);
+  box-shadow: 0 4px 0 var(--border-dark);
+}
+
+.btn-te:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--border-dark);
+}
+
+.btn-te:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: 0 2px 0 var(--border-dark);
+  transform: translateY(2px);
+}
+
+/* Hardware Footer */
+.hardware-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  border-top: 1px dashed #b5b1a8;
+  padding-top: 0.5rem;
+}
+
+/* Theme Shift for Break Mode */
+body.mode-break .progress-ring__circle,
+body.mode-break .btn-orange {
+  background-color: var(--accent-green);
+  stroke: var(--accent-green);
+}
+
+body.mode-break .mode-tag {
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+  background: rgba(46, 139, 87, 0.1);
+}
+
+body.mode-break .led-indicator {
+  background-color: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+}

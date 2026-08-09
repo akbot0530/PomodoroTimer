@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PO-25 // POMODORO</title>
+  <!-- Google Fonts: Industrial Mono & Bold Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Hardware Chassis Container -->
+  <main class="chassis">
+    <!-- Corner Screws (CSS) -->
+    <div class="screw screw-bl"></div>
+    <div class="screw screw-br"></div>
+
+    <!-- Header Branding -->
+    <header class="hardware-header">
+      <div>
+        <div class="model-no">PO-25</div>
+      </div>
+      <div class="status-grid">
+        <div class="led-indicator active-work" id="led-indicator"></div>
+        <span id="status-display">READY</span>
+      </div>
+    </header>
+
+    <!-- Screen / Display Section -->
+    <section class="screen-housing">
+      <div class="mode-tag" id="mode-display">WORK SESSION</div>
+
+      <!-- Circular Timer Display -->
+      <div class="timer-container">
+        <svg class="progress-ring" width="200" height="200">
+          <circle
+            class="progress-ring__circle-bg"
+            stroke-width="8"
+            fill="transparent"
+            r="90"
+            cx="100"
+            cy="100"
+          />
+          <circle
+            class="progress-ring__circle-track"
+            id="progress-track"
+            stroke-width="8"
+            fill="transparent"
+            r="90"
+            cx="100"
+            cy="100"
+          />
+          <circle
+            class="progress-ring__circle"
+            id="progress-circle"
+            stroke-width="8"
+            fill="transparent"
+            r="90"
+            cx="100"
+            cy="100"
+          />
+          <circle
+            class="progress-ring__dot"
+            id="progress-dot"
+            r="10" 
+            cx="100"
+            cy="10"
+          />
+        </svg>
+        <div class="timer-display" id="timer-display" aria-live="polite">25:00</div>
+      </div>
+    </section>
+
+    <!-- Controls / Physical Buttons -->
+    <section class="control-panel">
+      <div class="button-row">
+        <button id="start-btn" class="btn-te btn-orange">START [1]</button>
+        <button id="pause-btn" class="btn-te btn-gray" disabled>PAUSE [2]</button>
+        <button id="reset-btn" class="btn-te btn-gray">RESET [3]</button>
+      </div>
+    </section>
+
+    <!-- Hardware Footer Notes -->
+    <footer class="hardware-footer">
+      <span>REF: 25M-5M-CYCLE</span>
+      <span>MADE IN CODE</span>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
